@@ -31,9 +31,6 @@ export const DEFAULT_DRIVE_ACCOUNT_EMAIL = 'smk2.slk@gmail.com';
 export const GOOGLE_DRIVE_SCOPES = ['https://www.googleapis.com/auth/drive.file'];
 
 const googleProvider = new GoogleAuthProvider();
-for (const scope of GOOGLE_DRIVE_SCOPES) {
-  googleProvider.addScope(scope);
-}
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 const driveGoogleProvider = new GoogleAuthProvider();
@@ -113,18 +110,11 @@ export const signInWithGoogleDrive = async (
       googleProvider.setCustomParameters({ prompt: 'select_account' });
     }
     const result = await signInWithPopup(auth, googleProvider);
-    const credential = GoogleAuthProvider.credentialFromResult(result);
-    const signedEmail = (result.user.email || '').trim().toLowerCase();
-    // Only reuse the web login OAuth token for Google Drive when logged in with the dedicated Drive account
-    if (signedEmail === DEFAULT_DRIVE_ACCOUNT_EMAIL && credential?.accessToken) {
-      cachedAccessToken = credential.accessToken;
-      cachedDriveEmail = signedEmail;
-    } else {
-      cachedAccessToken = null;
-      cachedDriveEmail = null;
-    }
-    notifyTokenListeners(cachedAccessToken);
-    return { user: result.user, accessToken: cachedAccessToken };
+    // Basic portal login does not request Drive scopes; Drive access is connected separately via connectDriveAccount().
+    cachedAccessToken = null;
+    cachedDriveEmail = null;
+    notifyTokenListeners(null);
+    return { user: result.user, accessToken: null };
   } finally {
     isSigningIn = false;
   }
