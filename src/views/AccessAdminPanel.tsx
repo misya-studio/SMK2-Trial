@@ -25,6 +25,7 @@ import {
   AllowedEmailEntry,
   DEFAULT_PERIOD,
   OWNER_ADMIN_EMAIL,
+  isOwnerAdminEmail,
   ROLE_META,
   UserRole,
 } from '../types/smk2';
@@ -230,7 +231,7 @@ export const AccessAdminPanel: React.FC = () => {
         setFormError('Masukkan alamat email Google yang valid (contoh: nama@gmail.com).');
         return;
       }
-      if (cleanEmail === OWNER_ADMIN_EMAIL) {
+      if (isOwnerAdminEmail(cleanEmail)) {
         setFormError('Email pemilik utama sudah selalu aktif dan memiliki akses penuh.');
         return;
       }

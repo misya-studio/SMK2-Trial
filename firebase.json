@@ -14,7 +14,7 @@
     ]
   },
   "firestore": {
-    "database": "ai-studio-734d20eb-db22-4ef8-bd5e-f4128be18147",
+    "database": "ai-studio-remixsmk2revisio-045c4432-5055-4672-bf63-d39c4816a2c6",
     "rules": "firestore.rules"
   }
 }

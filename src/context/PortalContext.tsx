@@ -38,7 +38,7 @@ import {
   ElementRevision,
   ElementStatus,
   NavTab,
-  OWNER_ADMIN_EMAIL,
+  isOwnerAdminEmail,
   PortalNotification,
   PortalIdentity,
   PortalSettings,
@@ -372,7 +372,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const isOwner = Boolean(
     firebaseUser?.emailVerified &&
-      normalizeEmail(firebaseUser.email || '') === OWNER_ADMIN_EMAIL
+      isOwnerAdminEmail(firebaseUser.email)
   );
   const activeRole: UserRole = profile?.role || UserRole.PJK2;
   const availablePeriods = useMemo(() => {
@@ -478,7 +478,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       setHasDriveToken(Boolean(token));
 
       const normalizedEmail = normalizeEmail(user.email || '');
-      const ownerMatch = Boolean(user.emailVerified && normalizedEmail === OWNER_ADMIN_EMAIL);
+      const ownerMatch = Boolean(user.emailVerified && isOwnerAdminEmail(normalizedEmail));
 
       try {
         if (!user.emailVerified) {
@@ -1457,7 +1457,7 @@ export const PortalProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       if (!isValidEmailAddress(cleanEmail)) {
         throw new Error('Format email Google tidak valid.');
       }
-      if (cleanEmail === OWNER_ADMIN_EMAIL) {
+      if (isOwnerAdminEmail(cleanEmail)) {
         throw new Error('Email pemilik utama sudah selalu aktif secara otomatis.');
       }
       const cleanName = name.trim().slice(0, 120);

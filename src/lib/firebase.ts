@@ -15,7 +15,7 @@ import firebaseConfig from '../../firebase-applet-config.json';
 // Use provisioned database ID explicitly; fall back safely if omitted
 const FIRESTORE_DATABASE_ID =
   (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId ||
-  'ai-studio-734d20eb-db22-4ef8-bd5e-f4128be18147';
+  'ai-studio-remixsmk2revisio-045c4432-5055-4672-bf63-d39c4816a2c6';
 
 export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, FIRESTORE_DATABASE_ID);

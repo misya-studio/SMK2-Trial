@@ -13,7 +13,7 @@ service firebase.storage {
     }
 
     function userRole() {
-      return firestore.get(/databases/ai-studio-734d20eb-db22-4ef8-bd5e-f4128be18147/documents/users/$(request.auth.uid)).data.role;
+      return firestore.get(/databases/ai-studio-remixsmk2revisio-045c4432-5055-4672-bf63-d39c4816a2c6/documents/users/$(request.auth.uid)).data.role;
     }
 
     // Element attachments: Admin writes, Admin/PJK2/PH read (enforced alongside Drive view-only permissions)
